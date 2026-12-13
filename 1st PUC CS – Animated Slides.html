@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>1st PUC CS – Animated Slides</title>
+<meta name="claude:search" content="Clean animated slideshow for the 1st PUC Computer Science second unit test. Short slides on Encoding Schemes and Number System, Emerging Trends, and Strings in Python, with practice questions. Soft gradient background, smooth slide and bullet animations, no JavaScript.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#eef2ff;--bg2:#fdf0f7;--fg:#1f2430;--ac:#5b5bd6;--ac2:#ec6ca8;--card:rgba(255,255,255,.85);--tp:#fff3cf;--code:rgba(91,91,214,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#161826;--bg2:#241a2e;--fg:#eef0f7;--ac:#a5a8ff;--ac2:#ff9ac6;--card:rgba(32,34,52,.88);--tp:#3b3418;--code:rgba(165,168,255,.18)}}
+:root[data-theme="dark"]{--bg1:#161826;--bg2:#241a2e;--fg:#eef0f7;--ac:#a5a8ff;--ac2:#ff9ac6;--card:rgba(32,34,52,.88);--tp:#3b3418;--code:rgba(165,168,255,.18)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;color:var(--fg);font:17px/1.65 Poppins,system-ui,"Segoe UI",Arial,sans-serif;background:linear-gradient(120deg,var(--bg1),var(--bg2),var(--bg1));background-size:200% 200%;animation:bg 12s ease-in-out infinite}
+@keyframes bg{50%{background-position:100% 50%}}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none}
+body::before{width:300px;height:300px;background:var(--ac);top:-60px;left:-80px;animation:f1 9s ease-in-out infinite alternate}
+body::after{width:260px;height:260px;background:var(--ac2);bottom:-60px;right:-60px;animation:f2 11s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(120px,80px) scale(1.2)}}
+@keyframes f2{to{transform:translate(-100px,-90px) scale(1.15)}}
+main{max-width:760px;margin:auto;padding:18px 16px}
+.s{display:none;background:var(--card);backdrop-filter:blur(10px);border-radius:22px;padding:24px 26px;box-shadow:0 12px 40px rgba(70,70,150,.2)}
+.s:target{display:block;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+main:not(:has(:target)) #s1{display:block;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(60px) scale(.97)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes ln{to{width:90px}}
+.s>*{animation:up .55s both}
+.s>:nth-child(2){animation-delay:.15s}.s>:nth-child(3){animation-delay:.3s}.s>:nth-child(4){animation-delay:.45s}.s>:nth-child(5){animation-delay:.6s}.s>:nth-child(n+6){animation-delay:.75s}
+.s>ul{animation:none}
+li{animation:up .5s both;margin:4px 0}
+li:nth-child(1){animation-delay:.2s}li:nth-child(2){animation-delay:.35s}li:nth-child(3){animation-delay:.5s}li:nth-child(4){animation-delay:.65s}li:nth-child(5){animation-delay:.8s}li:nth-child(n+6){animation-delay:.95s}
+li::marker{color:var(--ac2)}
+h1,h2{margin:0 0 .6em;font-weight:700;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2::after{content:"";display:block;height:4px;width:0;border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2));margin-top:8px;animation:ln .8s .3s forwards}
+h2 small{display:block;width:fit-content;font-size:.42em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--code);color:var(--ac);-webkit-text-fill-color:var(--ac);padding:2px 12px;border-radius:99px;margin-bottom:8px}
+ul{padding-left:1.2em;margin:.4em 0}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);border-radius:6px}
+code{padding:1px 6px;font-size:.92em}pre{padding:10px 12px;overflow-x:auto;margin:6px 0}
+.s>.t{animation:pop .6s .9s both}
+.t{background:var(--tp);border-left:4px solid #f0b429;padding:10px 14px;border-radius:10px;margin-top:14px}
+.s>.n{animation:fade .6s .6s both}
+.n{display:flex;justify-content:space-between;align-items:center;margin:22px 0 0;font-weight:600;font-size:.9rem}
+.n a{padding:8px 18px;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.n a:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 6px 16px rgba(120,100,200,.4)}
+a{color:var(--ac)}
+details{background:var(--code);border-radius:12px;padding:10px 14px;margin:8px 0;transition:transform .2s}
+details:hover{transform:translateX(4px)}
+summary{cursor:pointer;font-weight:600}
+details[open]>:not(summary){animation:up .4s both;display:block;margin-top:6px}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body><main>
+
+<section class="s" id="s1"><h1>1st PUC Computer Science</h1>
+<p>Second Unit Test: quick revision slides.</p>
+<ul><li><a href="#s2">Chapter 2 – Encoding Schemes and Number System</a></li>
+<li><a href="#s12">Chapter 3 – Emerging Trends</a></li>
+<li><a href="#s22">Chapter 8 – Strings</a></li></ul>
+<p>Use the Back and Next links at the bottom of each slide.</p>
+<p class="n"><span></span><span>1 / 31</span><a href="#s2">Next ▶</a></p></section>
+
+<section class="s" id="s2"><h2><small>Chapter 2</small>Why Encoding?</h2>
+<ul><li>Computers understand only <b>0 and 1</b> (binary).</li>
+<li><b>Encoding</b> = giving every letter, digit and symbol its own binary code.</li>
+<li><b>Bit</b> = 0 or 1. <b>Nibble</b> = 4 bits. <b>Byte</b> = 8 bits.</li></ul>
+<p class="t">Exam tip: 1 Byte = 8 bits.</p>
+<p class="n"><a href="#s1">◀ Back</a><span>2 / 31</span><a href="#s3">Next ▶</a></p></section>
+
+<section class="s" id="s3"><h2><small>Chapter 2</small>ASCII</h2>
+<ul><li><b>American Standard Code for Information Interchange</b>.</li>
+<li>Uses <b>7 bits</b>, so 2⁷ = <b>128</b> characters. Extended ASCII uses 8 bits = 256.</li>
+<li>Only English letters, digits and symbols.</li>
+<li>Examples: <code>A = 65</code>, <code>a = 97</code>, <code>0 = 48</code></li></ul>
+<p class="t">Exam tip: small letter code = capital letter code + 32.</p>
+<p class="n"><a href="#s2">◀ Back</a><span>3 / 31</span><a href="#s4">Next ▶</a></p></section>
+
+<section class="s" id="s4"><h2><small>Chapter 2</small>ISCII</h2>
+<ul><li><b>Indian Script Code for Information Interchange</b>, made by the Bureau of Indian Standards.</li>
+<li><b>8-bit</b> code, so 256 characters.</li>
+<li>Supports Indian scripts like Devanagari, Kannada and Tamil, plus English.</li></ul>
+<p class="n"><a href="#s3">◀ Back</a><span>4 / 31</span><a href="#s5">Next ▶</a></p></section>
+
+<section class="s" id="s5"><h2><small>Chapter 2</small>Unicode</h2>
+<ul><li>One universal code for <b>every language, symbol and emoji</b>.</li>
+<li>Solves the clash between many different codes.</li>
+<li>Forms: <b>UTF-8</b>, <b>UTF-16</b>, <b>UTF-32</b>.</li>
+<li>Its first 128 characters are the same as ASCII.</li></ul>
+<p class="t">Long answer: compare ASCII (7 bit), ISCII (8 bit) and Unicode (up to 32 bit).</p>
+<p class="n"><a href="#s4">◀ Back</a><span>5 / 31</span><a href="#s6">Next ▶</a></p></section>
+
+<section class="s" id="s6"><h2><small>Chapter 2</small>Number Systems</h2>
+<ul><li><b>Binary</b>: base 2, digits 0 and 1</li>
+<li><b>Octal</b>: base 8, digits 0 to 7</li>
+<li><b>Decimal</b>: base 10, digits 0 to 9</li>
+<li><b>Hexadecimal</b>: base 16, digits 0-9 and A-F (A=10, B=11, C=12, D=13, E=14, F=15)</li></ul>
+<p class="t">Base (radix) = number of digits available in that system.</p>
+<p class="n"><a href="#s5">◀ Back</a><span>6 / 31</span><a href="#s7">Next ▶</a></p></section>
+
+<section class="s" id="s7"><h2><small>Chapter 2</small>Decimal → Binary</h2>
+<ul><li>Divide by 2 again and again and note the <b>remainders</b>.</li>
+<li>Read the remainders <b>bottom to top</b>.</li>
+<li>Example 25: 25÷2 = 12 r<b>1</b>, 12÷2 = 6 r<b>0</b>, 6÷2 = 3 r<b>0</b>, 3÷2 = 1 r<b>1</b>, 1÷2 = 0 r<b>1</b></li>
+<li>Answer: <code>25₁₀ = 11001₂</code></li></ul>
+<p class="t">Exam tip: always read upwards. Same method for ÷8 and ÷16.</p>
+<p class="n"><a href="#s6">◀ Back</a><span>7 / 31</span><a href="#s8">Next ▶</a></p></section>
+
+<section class="s" id="s8"><h2><small>Chapter 2</small>Binary → Decimal</h2>
+<ul><li>Write powers of 2 from the right: 1, 2, 4, 8, 16…</li>
+<li>Multiply each bit by its power and add.</li>
+<li><code>1101₂</code> = 1×8 + 1×4 + 0×2 + 1×1 = <b>13</b></li></ul>
+<p class="t">Only add the places where the bit is 1.</p>
+<p class="n"><a href="#s7">◀ Back</a><span>8 / 31</span><a href="#s9">Next ▶</a></p></section>
+
+<section class="s" id="s9"><h2><small>Chapter 2</small>Binary ↔ Octal and Hex</h2>
+<ul><li><b>Binary → Octal:</b> group bits in <b>3s</b> from the right. <code>101110</code> → 101|110 → <b>56₈</b></li>
+<li><b>Binary → Hex:</b> group in <b>4s</b>. <code>11010111</code> → 1101|0111 → <b>D7₁₆</b></li>
+<li>Reverse: write each octal digit as 3 bits and each hex digit as 4 bits.</li></ul>
+<p class="t">Octal = 3 bits (2³ = 8). Hex = 4 bits (2⁴ = 16).</p>
+<p class="n"><a href="#s8">◀ Back</a><span>9 / 31</span><a href="#s10">Next ▶</a></p></section>
+
+<section class="s" id="s10"><h2><small>Chapter 2</small>Octal / Hex ↔ Decimal</h2>
+<ul><li><b>To decimal:</b> multiply digits by powers of 8 or 16. <code>64₁₆</code> = 6×16 + 4 = <b>100</b></li>
+<li><b>From decimal:</b> divide by 8 or 16 and read the remainders upwards.</li>
+<li>100 ÷ 16 = 6 r4, so <code>64₁₆</code>. 100 ÷ 8 gives 12 r4, 1 r4, 0 r1, so <code>144₈</code>.</li></ul>
+<p class="t">Check your answer by converting it back.</p>
+<p class="n"><a href="#s9">◀ Back</a><span>10 / 31</span><a href="#s11">Next ▶</a></p></section>
+
+<section class="s" id="s11"><h2><small>Chapter 2</small>Practice Questions</h2>
+<p>Tap a question to see the answer.</p>
+<details><summary>1. How many bits does ASCII use?</summary>7 bits (128 characters).</details>
+<details><summary>2. Write 10 in binary.</summary>1010</details>
+<details><summary>3. What is the base of hexadecimal?</summary>16</details>
+<details><summary>4. Convert 11001₂ to decimal.</summary>25</details>
+<details><summary>5. Which code covers all world languages?</summary>Unicode</details>
+<p class="n"><a href="#s10">◀ Back</a><span>11 / 31</span><a href="#s12">Next ▶</a></p></section>
+
+<section class="s" id="s12"><h2><small>Chapter 3</small>AI and NLP</h2>
+<ul><li><b>Artificial Intelligence (AI):</b> machines that can <b>think, learn and decide</b> like humans.</li>
+<li>Examples: Siri/Alexa, self-driving cars, face unlock.</li>
+<li><b>Natural Language Processing (NLP):</b> helps computers understand human language, spoken or written.</li>
+<li>NLP is used in chatbots, voice assistants and translation.</li></ul>
+<p class="t">Define AI and give 2 examples for full marks.</p>
+<p class="n"><a href="#s11">◀ Back</a><span>12 / 31</span><a href="#s13">Next ▶</a></p></section>
+
+<section class="s" id="s13"><h2><small>Chapter 3</small>Machine Learning (ML)</h2>
+<ul><li>Computers <b>learn from data</b> without being clearly programmed.</li>
+<li><b>Supervised:</b> learns from labelled examples.</li>
+<li><b>Unsupervised:</b> finds hidden patterns itself.</li>
+<li><b>Reinforcement:</b> learns by rewards and penalties.</li></ul>
+<p class="t">Netflix suggestions and spam filters use ML.</p>
+<p class="n"><a href="#s12">◀ Back</a><span>13 / 31</span><a href="#s14">Next ▶</a></p></section>
+
+<section class="s" id="s14"><h2><small>Chapter 3</small>VR and AR</h2>
+<ul><li><b>Virtual Reality (VR):</b> a completely virtual world seen through a headset.</li>
+<li><b>Augmented Reality (AR):</b> digital things placed on the <b>real</b> world through a phone camera.</li>
+<li>Uses: games, pilot training, virtual shopping.</li></ul>
+<p class="t">VR replaces reality. AR adds to it.</p>
+<p class="n"><a href="#s13">◀ Back</a><span>14 / 31</span><a href="#s15">Next ▶</a></p></section>
+
+<section class="s" id="s15"><h2><small>Chapter 3</small>Robotics</h2>
+<ul><li>A <b>robot</b> is a machine that does tasks automatically.</li>
+<li>Sensors to sense, processor to think, motors to move.</li>
+<li>Used in factories, surgery, space and rescue work.</li></ul>
+<p class="n"><a href="#s14">◀ Back</a><span>15 / 31</span><a href="#s16">Next ▶</a></p></section>
+
+<section class="s" id="s16"><h2><small>Chapter 3</small>Big Data</h2>
+<ul><li>Huge data that normal software cannot store or process easily.</li>
+<li><b>5 Vs:</b> Volume (size), Velocity (speed), Variety (types), Veracity (truth), Value (usefulness).</li>
+<li>Sources: social media, sensors, online shopping.</li></ul>
+<p class="t">Write all 5 Vs for sure marks.</p>
+<p class="n"><a href="#s15">◀ Back</a><span>16 / 31</span><a href="#s17">Next ▶</a></p></section>
+
+<section class="s" id="s17"><h2><small>Chapter 3</small>Internet of Things (IoT)</h2>
+<ul><li>Everyday objects with <b>sensors</b> connected to the Internet.</li>
+<li>They collect and share data automatically.</li>
+<li>Examples: smart home, smart watch, smart city, smart farming.</li>
+<li><b>Sensor:</b> a device that detects light, heat, motion, etc.</li></ul>
+<p class="n"><a href="#s16">◀ Back</a><span>17 / 31</span><a href="#s18">Next ▶</a></p></section>
+
+<section class="s" id="s18"><h2><small>Chapter 3</small>Cloud Computing</h2>
+<ul><li>Using servers on the Internet <b>on demand</b>. Pay only for what you use.</li>
+<li><b>IaaS:</b> Infrastructure (servers, storage)</li>
+<li><b>PaaS:</b> Platform (tools to build apps)</li>
+<li><b>SaaS:</b> Software (ready apps like Google Docs)</li>
+<li>Types: <b>Public</b>, <b>Private</b>, <b>Hybrid</b></li></ul>
+<p class="n"><a href="#s17">◀ Back</a><span>18 / 31</span><a href="#s19">Next ▶</a></p></section>
+
+<section class="s" id="s19"><h2><small>Chapter 3</small>Grid Computing</h2>
+<ul><li>Many computers in <b>different places</b> join to work like one super computer.</li>
+<li>Used for huge tasks like weather forecasting and scientific research.</li>
+<li>Each computer does a small part of the job.</li></ul>
+<p class="n"><a href="#s18">◀ Back</a><span>19 / 31</span><a href="#s20">Next ▶</a></p></section>
+
+<section class="s" id="s20"><h2><small>Chapter 3</small>Blockchain</h2>
+<ul><li>A growing list of records called <b>blocks</b>, linked using cryptography.</li>
+<li>Each block holds data, its own <b>hash</b> and the <b>previous block’s hash</b>.</li>
+<li><b>Decentralised</b> and very hard to change, so it is secure.</li>
+<li>Used in Bitcoin and safe online transactions.</li></ul>
+<p class="n"><a href="#s19">◀ Back</a><span>20 / 31</span><a href="#s21">Next ▶</a></p></section>
+
+<section class="s" id="s21"><h2><small>Chapter 3</small>Practice Questions</h2>
+<p>Tap a question to see the answer.</p>
+<details><summary>1. Write the 5 Vs of Big Data.</summary>Volume, Velocity, Variety, Veracity, Value.</details>
+<details><summary>2. Expand IaaS.</summary>Infrastructure as a Service.</details>
+<details><summary>3. Difference between VR and AR?</summary>VR creates a fully virtual world. AR adds digital things to the real world.</details>
+<details><summary>4. What links the blocks in a blockchain?</summary>The hash of the previous block.</details>
+<details><summary>5. What is IoT?</summary>Everyday objects with sensors connected to the Internet.</details>
+<p class="n"><a href="#s20">◀ Back</a><span>21 / 31</span><a href="#s22">Next ▶</a></p></section>
+
+<section class="s" id="s22"><h2><small>Chapter 8</small>What is a String?</h2>
+<ul><li>A <b>sequence of characters</b> inside quotes: <code>'a'</code>, <code>"abc"</code> or <code>'''abc'''</code>.</li>
+<li><code>name = "Tanjiro"</code></li>
+<li>Strings are <b>immutable</b>: <code>s[0] = "J"</code> gives <b>TypeError</b>.</li>
+<li>Make a new string instead: <code>s = "J" + s[1:]</code></li></ul>
+<p class="t">Triple quotes allow multi-line strings.</p>
+<p class="n"><a href="#s21">◀ Back</a><span>22 / 31</span><a href="#s23">Next ▶</a></p></section>
+
+<section class="s" id="s23"><h2><small>Chapter 8</small>Indexing</h2>
+<ul><li><b>Forward:</b> 0, 1, 2 … &nbsp; <b>Backward:</b> -1, -2, -3 …</li>
+<li><code>s = "DEMON"</code> gives D=0, E=1, M=2, O=3, N=4 (N is also -1)</li>
+<li><code>s[0]</code> = D and <code>s[-1]</code> = N</li>
+<li><code>s[10]</code> gives <b>IndexError</b></li></ul>
+<p class="t">The last character is always s[-1] or s[len(s)-1].</p>
+<p class="n"><a href="#s22">◀ Back</a><span>23 / 31</span><a href="#s24">Next ▶</a></p></section>
+
+<section class="s" id="s24"><h2><small>Chapter 8</small>Operators</h2>
+<ul><li><b>+</b> joins: <code>"Hi" + "!"</code> gives Hi!</li>
+<li><b>*</b> repeats: <code>"ab" * 3</code> gives ababab</li>
+<li><b>in / not in:</b> <code>"a" in "cat"</code> gives True</li>
+<li>Comparison (==, &lt;, &gt;) works by ASCII values.</li></ul>
+<p class="t">Joining a string with a number gives TypeError. Use str(5).</p>
+<p class="n"><a href="#s23">◀ Back</a><span>24 / 31</span><a href="#s25">Next ▶</a></p></section>
+
+<section class="s" id="s25"><h2><small>Chapter 8</small>Slicing</h2>
+<ul><li><code>s[start : stop : step]</code>. The stop is <b>not</b> included.</li>
+<li><code>s = "SLAYER"</code></li>
+<li><code>s[1:4]</code> = LAY, <code>s[:3]</code> = SLA, <code>s[3:]</code> = YER</li>
+<li><code>s[::2]</code> = SAE, <code>s[::-1]</code> = REYALS (reversed)</li></ul>
+<p class="t">Out-of-range slices never give an error.</p>
+<p class="n"><a href="#s24">◀ Back</a><span>25 / 31</span><a href="#s26">Next ▶</a></p></section>
+
+<section class="s" id="s26"><h2><small>Chapter 8</small>Traversal</h2>
+<p>Visiting every character one by one.</p>
+<pre>for ch in s:
+    print(ch)</pre>
+<pre>for i in range(len(s)):
+    print(s[i])</pre>
+<pre>i = 0
+while i &lt; len(s):
+    print(s[i])
+    i += 1</pre>
+<p class="n"><a href="#s25">◀ Back</a><span>26 / 31</span><a href="#s27">Next ▶</a></p></section>
+
+<section class="s" id="s27"><h2><small>Chapter 8</small>Methods: Case, Count, Find</h2>
+<ul><li><code>len(s)</code> length, <code>s.count("a")</code> how many</li>
+<li><code>s.upper()</code>, <code>s.lower()</code>, <code>s.title()</code> change case</li>
+<li><code>s.find("x")</code> gives the index, or <b>-1</b> if missing</li>
+<li><code>s.index("x")</code> gives the index, or <b>ValueError</b></li>
+<li><code>s.startswith("a")</code>, <code>s.endswith("z")</code> give True or False</li></ul>
+<p class="t">find() gives -1, index() gives an error. Exam favourite!</p>
+<p class="n"><a href="#s26">◀ Back</a><span>27 / 31</span><a href="#s28">Next ▶</a></p></section>
+
+<section class="s" id="s28"><h2><small>Chapter 8</small>Methods: Checking</h2>
+<p>All of these return <b>True or False</b>:</p>
+<ul><li><code>isalpha()</code> only letters</li>
+<li><code>isdigit()</code> only digits</li>
+<li><code>isalnum()</code> letters or digits</li>
+<li><code>islower()</code>, <code>isupper()</code>, <code>isspace()</code></li></ul>
+<p class="t">An empty string gives False for all of these.</p>
+<p class="n"><a href="#s27">◀ Back</a><span>28 / 31</span><a href="#s29">Next ▶</a></p></section>
+
+<section class="s" id="s29"><h2><small>Chapter 8</small>Methods: Modify</h2>
+<ul><li><code>strip()</code>, <code>lstrip()</code>, <code>rstrip()</code> remove spaces</li>
+<li><code>replace("a","b")</code> swaps text</li>
+<li><code>split("-")</code> turns a string into a <b>list</b></li>
+<li><code>"-".join(["a","b"])</code> gives a-b</li>
+<li><code>"k=v".partition("=")</code> gives a <b>tuple</b>: ('k', '=', 'v')</li></ul>
+<p class="t">split gives a list. partition gives a tuple of 3.</p>
+<p class="n"><a href="#s28">◀ Back</a><span>29 / 31</span><a href="#s30">Next ▶</a></p></section>
+
+<section class="s" id="s30"><h2><small>Chapter 8</small>Programs to Learn</h2>
+<p><b>Reverse:</b></p><pre>print(s[::-1])</pre>
+<p><b>Palindrome:</b></p><pre>if s == s[::-1]:
+    print("Palindrome")</pre>
+<p><b>Count vowels:</b></p><pre>n = 0
+for ch in s.lower():
+    if ch in "aeiou":
+        n += 1</pre>
+<p class="n"><a href="#s29">◀ Back</a><span>30 / 31</span><a href="#s31">Next ▶</a></p></section>
+
+<section class="s" id="s31"><h2><small>Chapter 8</small>Practice Questions</h2>
+<p>Tap a question to see the answer.</p>
+<details><summary>1. Output of <code>"ab" * 2</code>?</summary>abab</details>
+<details><summary>2. What is <code>"DEMON"[-1]</code>?</summary>N</details>
+<details><summary>3. What is <code>"SLAYER"[1:4]</code>?</summary>LAY</details>
+<details><summary>4. What happens with <code>s[0] = "X"</code>?</summary>TypeError, because strings are immutable.</details>
+<details><summary>5. Difference between find() and index()?</summary>find() gives -1 if not found. index() raises ValueError.</details>
+<p class="n"><a href="#s30">◀ Back</a><span>31 / 31</span><a href="#s1">Home ▶</a></p></section>
+
+</main></body></html>
